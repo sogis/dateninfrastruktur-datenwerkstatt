@@ -24,6 +24,29 @@ Die Original-OFL wird als
 [Source-Sans-Lizenz](../licenses/source-sans-3.052R-OFL.txt) zusammen mit dem
 [Assetinventar](../src/assets/ui-assets.json) im Build ausgeliefert.
 
+## Referenzvariante — Atkinson Hyperlegible Next
+
+Nur für die separate Schriftvariante der statischen Designsystem-Referenz
+(`design-system-atkinson.html`) wird zusätzlich **Atkinson Hyperlegible Next
+2.001** verwendet. Sie ist nicht Teil des aktiven Produktthemas und wird nicht
+in die Anwendung eingebunden. Quelle ist das offizielle Repository
+<https://github.com/googlefonts/atkinson-hyperlegible-next> beim fixierten Commit
+`7925f50f649b3813257faf2f4c0b381011f434f1`. Die Dateien stammen unverändert aus
+dessen Verzeichnis `fonts/webfonts/`.
+
+| Originaldatei                                 | Stil   | Gewichtsachse | SHA-256                                                            |
+| --------------------------------------------- | ------ | ------------- | ------------------------------------------------------------------ |
+| `AtkinsonHyperlegibleNext[wght].woff2`        | normal | 200–800       | `abde1ad5cf78b9ac575ef90d991f2e9101eb0b3b6668bde9a00e2e1e27d99afd` |
+| `AtkinsonHyperlegibleNext-Italic[wght].woff2` | italic | 200–800       | `34491c5a87f711d314637962f69267d28c7df3ed498082c990cdfbbc02ebf3f2` |
+
+Die Referenz nutzt die Gewichte 400, 500, 600 und 700 aus der variablen Datei.
+`font-display: swap` und `font-synthesis: none` entsprechen dem Vorgehen des
+aktiven Themes. Die Dateien liegen unter
+`design-system/fonts/atkinson-hyperlegible-next/` und werden in die statische
+Einzeldatei eingebettet. Die Original-OFL ist als
+[Atkinson-Hyperlegible-Next-Lizenz](../licenses/atkinson-hyperlegible-next-2.001-OFL.txt)
+enthalten.
+
 JetBrains Mono Regular **2.304**, OFL-1.1, bleibt die lokale Code-/Konsolenschrift
 (`src/assets/fonts/JetBrainsMono-Regular.woff2`). Herstellerquelle:
 <https://github.com/JetBrains/JetBrainsMono/tree/v2.304>; Original-OFL:

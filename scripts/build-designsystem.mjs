@@ -7,7 +7,26 @@ import {build} from 'vite';
 
 const repository = fileURLToPath(new URL('..', import.meta.url));
 const source = join(repository, 'design-system');
-const destination = resolve(repository, 'design-system.html');
+const variants = {
+  default: {
+    entry: 'index.html',
+    output: 'design-system.html',
+    command: 'npm run designsystem:build',
+  },
+  atkinson: {
+    entry: 'atkinson.html',
+    output: 'design-system-atkinson.html',
+    command: 'npm run designsystem:build:atkinson',
+  },
+};
+const variantName = process.argv[2] ?? 'default';
+const variant = variants[variantName];
+if (!variant) {
+  throw new Error(
+    `Unbekannte Variante "${variantName}". Erlaubt: ${Object.keys(variants).join(', ')}.`,
+  );
+}
+const destination = resolve(repository, variant.output);
 const temporaryOutput = `${destination}.tmp`;
 const staged = await mkdtemp(join(tmpdir(), 'datenwerkstatt-designsystem-'));
 
@@ -28,7 +47,7 @@ try {
       assetsInlineLimit: 1_000_000,
       cssCodeSplit: false,
       modulePreload: false,
-      rollupOptions: {input: join(source, 'index.html')},
+      rollupOptions: {input: join(source, variant.entry)},
     },
   });
 
@@ -42,7 +61,7 @@ try {
     );
   }
 
-  let html = await readFile(join(staged, 'index.html'), 'utf8');
+  let html = await readFile(join(staged, variant.entry), 'utf8');
   const javascript = await readFile(join(assetDirectory, script), 'utf8');
   const styles = await readFile(join(assetDirectory, stylesheet), 'utf8');
 
@@ -77,13 +96,13 @@ try {
 
   html = html.replace(
     /^<!doctype html>/i,
-    '<!doctype html>\n<!-- Erzeugt mit `npm run designsystem:build` aus design-system/. Nicht direkt bearbeiten. -->',
+    `<!doctype html>\n<!-- Erzeugt mit \`${variant.command}\` aus design-system/. Nicht direkt bearbeiten. -->`,
   );
   if (!html.endsWith('\n')) html += '\n';
 
   await writeFile(temporaryOutput, html, 'utf8');
   await rename(temporaryOutput, destination);
-  console.log(`design-system.html erzeugt (${Math.round(Buffer.byteLength(html) / 1024)} KB).`);
+  console.log(`${variant.output} erzeugt (${Math.round(Buffer.byteLength(html) / 1024)} KB).`);
 } finally {
   await rm(temporaryOutput, {force: true});
   await rm(staged, {recursive: true, force: true});

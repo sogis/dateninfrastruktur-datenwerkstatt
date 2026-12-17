@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "designsystem:build": "node scripts/build-designsystem.mjs",
+    "designsystem:build:atkinson": "node scripts/build-designsystem.mjs atkinson",
     "assets:prepare": "node scripts/prepare-assets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && node scripts/check-boundaries.mjs",

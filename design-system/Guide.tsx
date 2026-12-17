@@ -248,7 +248,13 @@ function Variant({name, children}: {name: string; children: ReactNode}) {
   );
 }
 
-export function Guide() {
+export function Guide({
+  fontName = 'Source Sans 3',
+  variantLabel,
+}: {
+  fontName?: string;
+  variantLabel?: string;
+}) {
   const [lastAction, setLastAction] = useState('Noch keine Beispielaktion ausgewählt.');
   const [selected, setSelected] = useState(true);
   const [noticeVisible, setNoticeVisible] = useState(true);
@@ -292,7 +298,9 @@ export function Guide() {
         </aside>
         <main className="guide-main" id="guide-main" tabIndex={-1}>
           <div className="guide-intro">
-            <p className="guide-kicker">Visuelle Referenz</p>
+            <p className="guide-kicker">
+              {variantLabel ? `Visuelle Referenz, ${variantLabel}` : 'Visuelle Referenz'}
+            </p>
             <h1>Designsystem im Überblick</h1>
             <p className="guide-lead">
               Die zentralen Bausteine der Datenwerkstatt im direkten Vergleich: Farben, Schrift,
@@ -334,7 +342,7 @@ export function Guide() {
           <Section
             id="typografie"
             title="Typografie"
-            intro="Source Sans 3 wird lokal als Variable Font ausgeliefert; Code und Zahlen verwenden JetBrains Mono. Die Beispiele zeigen die vorgesehenen Grössen, Gewichte und Zeilenhöhen."
+            intro={`${fontName} wird lokal als Variable Font ausgeliefert; Code und Zahlen verwenden JetBrains Mono. Die Beispiele zeigen die vorgesehenen Grössen, Gewichte und Zeilenhöhen.`}
           >
             <Example title="Schriftgrössen und Rollen">
               <ul className="guide-type-list">

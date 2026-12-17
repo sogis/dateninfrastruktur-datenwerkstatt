@@ -14,7 +14,7 @@ Die historischen Prüfbelege stehen im [Bericht zu Projekten und Beziehungen](ht
 
 [Das Designsystem](docs/DESIGN_SYSTEM.md) legt Farben und Hintergründe, Typografie, Formularlabels, Abstände, SVG-Icons und Komponenten verbindlich fest. Die Umsetzung steht im [Implementierungsstatus](docs/IMPLEMENTATION_STATUS.md), die damaligen Screenshots und Prüfungen im [UI-Abnahmebericht](https://github.com/sogis/dateninfrastruktur-datenwerkstatt/blob/87b25af0f05171166483da2b44e11b88e3b3301d/docs/verification/design-system/README.md).
 
-Die [visuelle Designsystem-Referenz](design-system.html) liegt als einzelne, eigenständige HTML-Datei im Repository und kann direkt im Browser geöffnet werden. Sie benötigt weder Entwicklungsserver noch Netzwerk. Die Quellen stehen unter `design-system/`; nach Änderungen wird die Datei mit `npm run designsystem:build` neu erzeugt. Die Referenz ist nicht Teil des Produktbuilds.
+Die [visuelle Designsystem-Referenz](design-system.html) liegt als einzelne, eigenständige HTML-Datei im Repository und kann direkt im Browser geöffnet werden. Sie benötigt weder Entwicklungsserver noch Netzwerk. Eine zweite Fassung mit der UI-Schrift Atkinson Hyperlegible Next liegt unter [design-system-atkinson.html](design-system-atkinson.html); die Standardfassung bleibt unverändert. Die Quellen stehen unter `design-system/`; nach Änderungen werden die Dateien mit `npm run designsystem:build` beziehungsweise `npm run designsystem:build:atkinson` neu erzeugt. Die Referenzen sind nicht Teil des Produktbuilds.
 
 ## Lokaler Entwicklungsstart
 
