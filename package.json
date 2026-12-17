@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "designsystem:build": "node scripts/build-designsystem.mjs",
     "assets:prepare": "node scripts/prepare-assets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && node scripts/check-boundaries.mjs",

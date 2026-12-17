@@ -14,5 +14,14 @@
     "resolveJsonModule": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "tests", "contracts", "vite.config.ts", "playwright.config.ts", "playwright.deploy.config.ts", "playwright.neutral.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "design-system",
+    "contracts",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright.deploy.config.ts",
+    "playwright.neutral.config.ts"
+  ]
 }
